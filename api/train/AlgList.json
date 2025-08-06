@@ -1,0 +1,268 @@
+{"algList":
+  {
+    "Classification":{"决策树分类":"decisionTreeCtrain","逻辑回归分类": "LogisticRTrain","随机森林分类":"RandomForestTrain",
+    "支持向量机分类":"SVMTrain","梯度提升树分类":"GradientBoostingCTrain","多层感知器分类":"BPNNCTrain","线性判别分类":"LinearDACTrain",
+    "K近邻分类":"KNNTrain","极端梯度提升树分类":"XGradientBoostingTrain","Adaboost分类": "AdaBoostTrain","朴素贝叶斯分类":"NavieByesClassificationTrain",
+    "LightGBM分类":"LightGBMClassifierTrain","CatBoost分类":"CatboostClassificationTrain"},
+
+    "Regression":{"决策树回归":"DecisionTreeRTrain","多项式回归":"PolynomialRegressionTrain","支持向量机回归":"SVRTrain",
+    "线性回归":"LinearRegressionTrain","梯度提升树回归":"GradientBoostingRTrain","随机森林回归":"RandomForestRTrain",
+      "保序回归":"IsotonicRTrain","极端梯度提升树回归":"XGBRegressorTrain","CatBoost回归":"CatboostRegressionTrain",
+      "LightGBM回归":"LightGBMRegressorTrain"},
+
+    "Cluster":{"K均值聚类":"KMeansTrain","均值漂移聚类": "MeanShiftTrain","层次聚类":"Hierarchical","DBSCAN聚类":"DBSCAN",
+    "模糊C均值聚类":"CmeansTrain"},
+
+    "TimeSeries":{"LSTM时间序列":"LSTMTimeSeries","指数平滑时间序列": "ExponentialSmoothings","ARIMA时间序列":"ARIMAs",
+      "auto_arima": "AutoARIMAs", "多变量ARIMA":"MulVarARIMAs","多变量auto_arima":"MulVarAutoARIMAs"}
+  },
+"algParam":
+    {
+       "decisionTreeCtrain":
+          {
+            "criterion": {"name": "信息度量方式", "range":"['gini','entropy']","help":"某一节点处的分类依据，分类标准为基尼指数时使用基尼指数最小化作为分类标准，为信息增益时使用信息增益最大化作为分类标准."},
+             "max_features": {"name": "最大特征数","range":"['auto','log2','sqrt',None]","help":""},
+             "max_depth":{"name":"最大深度","range": "[1,2^20)","help": "所有叶子结点的最大深度，达到此参数值时，停止分类。此参数取值过大时，会出现过拟合。建议取值范围[1，50]."},
+             "min_samples_split": {"name":"划分所需样本量","range":"(0,1.0]的小数U(1,2^20)的整数","help":"划分内部节点所需的最小样本量,当某个节点包含的样本数小于该数值时，该节点将不再继续拆分。此值越小，模型精度越大，但越容易过拟合。 输入为int类型时代表绝对数量，输入为float类型时代表相对数量，即占总样本数的百分比."},
+             "min_samples_leaf": {"name": "叶节点的最小样本数","range":"[1,2^20)","help":"这个值限制了叶子节点最少的样本数，如果某叶子节点数目小于样本数，则会和兄弟节点一起被剪枝"},
+             "max_leaf_nodes": {"name": "最大叶节点数量","range":"(1,2^20)","help": "在决策树训练的过程中，当总节点数达到该数值时，训练结束。较小的最大叶节点数量，有利于防止过拟合，但会降低模型精度"}
+             },
+      "LogisticRTrain":
+        {"solver": {"name": "优化算法", "range":"['newton-cg','lbfgs','liblinear','sag','saga']","help": "使用了开源的liblinear库实现，内部使用了坐标轴下降法来迭代优化损失函数。lbfgs：拟牛顿法的一种，利用损失函数二阶导数矩阵即海森矩阵来迭代优化损失函数。newton-cg：也是牛顿法家族的一种，利用损失函数二阶导数矩阵即海森矩阵来迭代优化损失函数。sag：即随机平均梯度下降，是梯度下降法的变种，和普通梯度下降法的区别是每次迭代仅仅用一部分的样本来计算梯度，适合于样本数据多的时候。saga：线性收敛的随机优化算法"},
+       "multi_class": {"name": "分类方式","range":"['ovr','multinomial']","help": ""},
+        "C": {"name": "正则化参数","range": "(0, 2的20次方)","help": "正则强度的倒数，必须为正浮点数，较小的值表示较强的正则化,默认值为1"},
+        "tol": {"name": "收敛容差", "range": "(0,2^20)","help": "表示停止迭代的误差界限，float型,建议取值范围：(0.0001,1)，默认值为0.0001"}
+        },
+      "RandomForestTrain":
+      {"n_estimators": {"name":"决策树个数","range": "[1,2^20)","help": "最大的弱学习器的个数。一般来说n_estimators太小，容易欠拟合，n_estimators太大，又容易过拟合，一般选择一个适中的数值,默认值为10"},
+       "criterion": {"name": "信息度量方式","range": "['gini','entropy']","help": "某一节点处的分类依据，分类标准为gini时使用基尼指数最小化作为分类标准，为entropy时使用信息增益最大化作为分类标准"},
+        "max_depth": {"name": "最大深度","range":"[1,2^20)","help": "所有叶子节点的最大深度,此参数取值过大时，会出现过拟合。建议取值范围为[1，50]"},
+        "min_samples_leaf": {"name": "叶节点的最小样本数", "range": "[1,2^20)","help": "这个值限制了叶子节点最少的样本数，如果某叶子节点数目小于样本数，则会和兄弟节点一起被剪枝，默认值为1"},
+        "max_features": {"name": "特征选择方法","range": "(0,1.0]的小数U[1,2^20)的整数U['auto','sqrt','log2',None]","help": "如果为int，则在每次拆分时考虑 max_features个特征，如果是float，则每次拆分都考虑(max_features * n_features)个特征;如果为auto，则 max_features = sqrt(n_features);如果是sqrt，则 max_features = sqrt(n_features);如果为log2，则 max_features = log2(n_features);如果为None,则max_features=n_features"}
+      },
+      "SVMTrain":
+      {"kernel": {"name": "核函数类型", "range": "['linear', 'poly', 'rbf', 'sigmoid']","help": "算法中用来将非线性问题转化成线性问题的核函数类型。‘linear’对应线性核函数，‘poly’对应多项式核函数，‘sigmoid’对应双曲正切核函数，‘rbf’对应高斯核函数。默认值为‘rbf’"},
+       "gamma": {"name": "核函数系数","range": " (0,2的20次方)U{'auto'}","help": "当核函数类型为'poly', 'rbf', 'sigmoid'时可用，表示所选择核函数的内核系数，此参数越大，高斯分布高瘦，可能导致过拟合；反之，高斯分布平滑，可能导致欠拟合。建议取值范围为[0.1，10]，默认值为特征列数的倒数"},
+        "C": {"name": "惩罚系数","range": "(0, 2的20次方)","help": "用来控制损失函数的惩罚系数。即对误分类的惩罚增大。该值过大会出现训练集测试时准确率高，但泛化能力弱，容易导致过拟合。该值过小，对误分类的惩罚减小，泛化能力较强，但也可能欠拟合。建议取值范围为[0.01，100]，默认值为1.0。"},
+        "max_iter": {"name": "最大迭代次数","range": "{-1}U[1,100000]","help": "对求解器内的迭代进行硬性限制,默认值为-1"},
+        "tol": {"name": "收敛容差","range": "(0,2^20)","help": "表示停止迭代的误差界限,建议取值范围：(0.0001,1)，默认值为0.001"}
+      },
+      "GradientBoostingCTrain":
+      {"loss": {"name": "优化的损失函数","range": "['deviance', 'exponential']","help": "给定损失函数，可选对数似然函数deviance和指数损失函数exponential；默认为deviance"},
+        "max_features": {"name": "最大特征数","range": "['auto','sqrt','log2',None]","help": "寻找最优划分时所考虑的特征数, 如果为auto，则 max_features = sqrt(n_features);如果是sqrt，则 max_features = sqrt(n_features);如果为log2，则 max_features = log2(n_features);如果为None,则max_features=n_features"},
+        "tol": {"name": "收敛容差","range":"(0,2^20)","help": "设置终止迭代的误差界，浮点型，建议取值范围：(0.0001,1),默认值为0.0001"},
+        "learning_rate": {"name": "学习率","range": "(0, 2的20次方)","help": "每个弱学习器的权重缩减系数，一般来说，可以从一个小一点的开始调参,默认值为0.1"},
+        "max_depth": {"name": "最大深度","range": " [1,100]","help":"所有叶子节点的最大深度。此参数取值过大时，会出现过拟合。建议取值范围为[1，50],默认值为3"},
+        "n_estimators": {"name": "决策树个数","range": "[1,2^20)","help": "最大的弱学习器的个数。一般来说n_estimators太小，容易欠拟合，n_estimators太大，又容易过拟合，一般选择一个适中的数值。在实际调参的过程中，我们常将n_estimators和参数learning_rate一起考虑。默认值为100"},
+        "subsample":{"name": "子采样比例","range": "[0,1]","help": "这个参数控制对于每棵树，随机采样的比例。减小这个参数的值，算法会更加保守，避免过拟合。但是，如果这个值设置得过小，它可能会导致欠拟合。取值范围：float型，[0,1.0]，默认值为1"},
+        "min_samples_leaf": {"name": "叶节点的最小样本数","range": "(0,2^20)","help":"这个值限制了叶子节点最少的样本数，如果某叶子节点数目小于样本数，则会和兄弟节点一起被剪枝。默认值是1"}
+      },
+      "BPNNCTrain":
+      {"solver": {"name": "权重优化求解器","range": "['lbfgs', 'sgd', 'adam']","help": "默认'adam'。权重优化的求解器：'lbfgs'是准牛顿方法族的优化器；'sgd'指的是随机梯度下降。'adam'是指由Kingma，Diederik和Jimmy Ba提出的基于随机梯度的优化器。注意：默认解算器'adam'在相对较大的数据集（包含数千个训练样本或更多）方面在训练时间和验证分数方面都能很好地工作。但是，对于小型数据集，'lbfgs'可以更快地收敛并且表现更好。当权重优化求解器为lbfgs时，最小批次个数是不被使用的。当权重优化求解器为sgd or adam时，迭代步长才会启用"},
+       "max_iter": {"name": "最大迭代次数","range": "[1,2^20)","help": "最大迭代次数。int型，默认值为200"},
+        "learning_rate_init": {"name": "迭代步长","range": "(0, 2的20次方)","help": "每个弱学习器的权重缩减系数，一般来说，可以从一个小一点的开始调参。float型，建议取值范围（0，1），默认值为0.001"},
+        "batch_size": {"name": "最小批次个数","range": "[1,2的20次方)","help": "随机优化器的最小批次的大小。int型,默认值为10"},
+        "tol": {"name": "收敛容差","range": "(0, 2的20次方)","help": "设置终止迭代的误差界，浮点型，建议取值范围：(0.0001,1),默认值为0.0001"},
+        "activation": {"name": "隐层激活函数","range": "['identity','logistic','tanh','relu']","help": "隐层激活函数，默认值为'relu'"},
+        "hidden_layer_sizes": {"name": "隐层神经元数量","range": "[1,2^20)","help": "int型列表，例:[100] 代表有一个隐含层，神经元个数为100，[100,50]表示有两个隐含层，第一层神经元个数为100，第二层神经元个数为50。以此类推"}
+      },
+      "LinearDACTrain":
+      {"solver": {"name": "求解器","range": "['svd','lsqr','eigen']","help": "要使用的求解器，字符串型，取值范围：'svd'，'lsqr','eigen',，默认值为'svd'"},
+       "tol": {"name": "收敛容差","range": "(0,2^20)","help":"设置终止迭代的误差界，浮点型，建议取值范围：(0.0001,1),默认值为0.0001"},
+        "n_components": {"name": "降维后的维度数","range": "[1,2^20)之间的整数，或者None","help": "降维后的维度,该值需<= min(n_classes - 1, n_features),默认值为None"}
+      },
+      "KNNTrain":
+      {"p": {"name": "距离度量方式","range": "{1，2}","help": "距离是表示特征空间中两个实例点的相似程度。分欧式距离和曼哈顿距离两种度量方式,1代表曼哈顿距离,2代表欧几里得距离"},
+        "weights": {"name": "用户预测的权重函数","range":"['uniform','distance']","help": "用于标识每个样本的近邻样本的权重，可选择'uniform','distance' 或自定义权重。默认'uniform',所有最近邻样本权重都一样。如果是'distance'，则权重和距离成反比例；如果样本的分布是比较成簇的，即各类样本都在相对分开的簇中时，我们用默认的uniform就可以了，如果样本的分布比较乱，规律不好寻找，选择'distance'是一个比较好的选择"},
+        "algorithm": {"name": "最近邻算法","range": "['auto', 'ball_tree', 'kd_tree', 'brute']","help": "限定半径最近邻法使用的算法，可选'auto', 'ball_tree', 'kd_tree', 'brute'。'brute'对应第一种线性扫描；'kd_tree'对应第二种kd树实现；'ball_tree'对应第三种的球树实现；'auto'则会在上面三种算法中做权衡，选择一个拟合最好的最优算法"},
+        "leaf_size": {"name": "叶子数量","range": "(0,2^20)","help": "这个值控制了使用kd树或者球树时， 停止建子树的叶子节点数量的阈值。这个值越小，则生成的kc树或者球树就越大，层数越深，建树时间越长，反之，则生成的kd树或者球树会小，层数较浅，建树时间较短,默认值为30"},
+        "n_neighbors": {"name": "最近邻个数","range": "[2,2^20)","help": "与待分类实例相似的实例个数。值选择过小，导致模型复杂化，容易过拟合；值选择过大，模型简单但学习的近似误差会增大,默认值为5"}
+      },
+      "XGradientBoostingTrain":
+      {"max_depth": {"name": "最大深度","range": "[1,30]","help": "每一个学习器的最大深度，限制回归树的节点数目。int型，取值范围[1,30]，默认值为3"},
+        "learning_rate": {"name": "学习率","range": "(0, 10]","help":"学习率，控制每次迭代更新权重时的步长。float型，取值范围(0,10]，默认值为0.1"},
+        "n_estimators": {"name": "决策树个数","range": "[1, 100000]","help":"总共迭代的次数，即决策树的个数。int型，取值范围[1,100000]，默认为100"},
+        "colsample_bytree": {"name": "列变量的采样比例","range":"(0，1]","help": "列变量的采样比例，用来控制每棵树随机采样的列数的占比(每一列是一个特征)。取值范围：float型，(0,1.0]，默认值1"},
+        "subsample": {"name": "子采样比例","range": "(0，1]","help": "这个参数控制对于每棵树，随机采样的比例。减小这个参数的值，算法会更加保守，避免过拟合。但是，如果这个值设置得过小，它可能会导致欠拟合。取值范围：float型，(0,1.0]，默认值1"},
+        "reg_alpha": {"name": "L1正则化系数","range": "[0, 2^20)","help": "L1正则化系数，float型，默认值为1"},
+        "reg_lambda": {"name": "L2正则化系数","range": "[0, 2^20)","help": "L2正则化系数，float型,默认值为1"}
+      },
+      "AdaBoostTrain":
+      {"n_estimators": {"name": "分类器个数","range": "[1,2^20)","help": "最大的弱学习器的个数。一般来说n_estimators太小，容易欠拟合，n_estimators太大，又容易过拟合，一般选择一个适中的数值。在实际调参的过程中，我们常将n_estimators和参数learning_rate一起考虑。默认值为50"},
+        "learning_rate": {"name": "学习率","range": "(0, 2的20次方)","help": "每个弱学习器的权重缩减系数，一般来说，可以从一个小一点的开始调参,默认值为1"},
+        "algorithm": {"name": "所用算法","range":"['SAMME', 'SAMME.R']","help": "boosting算法，也就是模型提升准则，有两种方式SAMME, 和SAMME.R两种，默认是SAMME.R，两者的区别主要是弱学习器权重的度量，前者是对样本集预测错误的概率进行划分的，后者是对样本集的预测错误的比例，即错分率进行划分的，默认是用的SAMME.R"}
+      },
+      "NavieByesClassificationTrain":
+      {"distribution": {"name": "分布类型","range": "['GaussianNB', 'MultinomialNB','BernoulliNB']","help": "分布类型，支持高斯、多项式和伯努利分布三种模型"},
+        "alpha": {"name": "平滑因子","range": "[1,100]","help": "整型，取值范围：[1,100]，默认值为1"}
+      },
+      "LightGBMClassifierTrain":
+      {"boosting_type": {"name": "提升树类型","range":"['gbdt','dart','goss']" ,"help": "指定boosting算法提升树的类型。gbdt是传统的梯度提升决策树，dart是融合了dropouts的MART算法，goss是基于梯度的单边采样。默认为gbdt"},
+        "max_depth": {"name": "最大深度","range": "{-1 }U(1,2^31-1]","help": "基学习器的最大深度，<=0时表示没有限制。默认值为 -1"},
+        "n_estimators": {"name": "估计器的个数","range": "[1, 2^31-1]","help": "指定弱学习器的数量,默认值为100"},
+        "learning_rate": {"name": "学习率","range": "(0,1000)","help": "boosting算法的学习率，建议取值范围为(0,1000)，默认值为0.1"},
+        "num_leaves": {"name": "最大叶节点数","range": "(1,2^17]","help": "基学习的最大叶节点数,默认值为31"},
+        "is_unbalance": {"name": "是否进行样本均衡处理","range": "[True,False]","help": "是否进行样本均衡处理。默认值为False"}
+      },
+      "CatboostClassificationTrain":
+      {"iterations": {"name": "迭代次数","range": "[1,+inf]","help":"解决机器学习问题能够构建的最大树的数目，默认值为500"},
+        "depth": {"name": "树的深度","range": "[1,+inf]","help": "树的最大深度，默认值为6"},
+        "learning_rate": {"name": "学习率","range": "(0,1]","help": "作为模型中重要的超参，其决定着目标函数能否收敛到局部最小值以及何时收敛到最小值，合适的学习率能够使目标函数在合适的时间内收敛到局部最小值，在catboost分类中学习率默认值为0.03"},
+        "loss_function": {"name": "损失函数","range": "['Logloss','CrossEntropy','MultiClass', 'MultiClassOneVsAll']","help": "当指定loss_function='MultiClass' 或loss_function='MultiClassOneVsAll'时，为多分类任务；当指定 loss_function='Logloss'或loss_function='CrossEntropy'时为二分类任务"},
+        "early_stopping_rounds": {"name": "早停轮次","range": "[1,iterations]","help": "默认值为200，通过设置早停轮次，可以防止模型发生过拟合，节约训练时间"},
+        "use_best_model": {"name": "是否指定最优模型","range": "[True,False]","help": "默认值为True,通过指定最优模型，最后的模型训练结果是收缩在最佳的迭代次数上的，否则模型训练结果则是收缩在用户指定的迭代次数上"}
+      },
+
+      "DecisionTreeRTrain":
+      {"criterion": {"name": "特征选择标准","range": "['mse','mae','friedman_mse']","help":"回归树衡量分枝质量的指标。'mse'：使用均方误差mean squared error(MSE)，父节点和叶子节点之间的均方误差的差额将被用来作为特征选择的标准，这种方法通过使用叶子节点的均值来最小化L2损失;'friedman_mse'：使用费尔德曼均方误差，这种指标使用弗里德曼针对潜在分枝中的问题改进后的均方误差;'mae'：使用绝对平均误差MAE（mean absolute error），这种指标使用叶节点的中值来最小化L1损失. 默认值为'mse'"},
+        "max_features": {"name": "最大特征数","range":"(0,1.0]的小数U[1,2^20)的整数U['auto','sqrt','log2',None]","help": "如果为int，则在每次拆分时考虑 max_features个特征，如果是float，则每次拆分都考虑(max_features * n_features)个特征;如果为auto，则 max_features = n_features;如果是sqrt，则 max_features = sqrt(n_features);如果为log2，则 max_features = log2(n_features);如果为None,则max_features=n_features"},
+        "max_depth":{"name":"最大深度","range": "[1,2^20)","help": "所有叶子结点的最大深度，达到此参数值时，停止分类。此参数取值过大时，会出现过拟合。建议取值范围[1，50]."},
+        "min_samples_split": {"name":"划分所需样本量","range":"(0,1.0]的小数U(1,2^20)的整数","help":"划分内部节点所需的最小样本量,当某个节点包含的样本数小于该数值时，该节点将不再继续拆分。此值越小，模型精度越大，但越容易过拟合。 输入为int类型时代表绝对数量，输入为float类型时代表相对数量，即占总样本数的百分比."},
+        "min_samples_leaf": {"name": "叶节点的最小样本数","range":"[1,2^20)","help":"这个值限制了叶子节点最少的样本数，如果某叶子节点数目小于样本数，则会和兄弟节点一起被剪枝"},
+        "max_leaf_nodes": {"name": "最大叶节点数量","range":"(1,2^20)","help": "在决策树训练的过程中，当总节点数达到该数值时，训练结束。较小的最大叶节点数量，有利于防止过拟合，但会降低模型精度"}
+      },
+      "PolynomialRegressionTrain":
+      {"degree": {"name":"多项式的次数","range": "[1,10]","help": "控制多项式的次数,随值的增大计算量指数倍增加，建议使用取值范围[2,5],默认值为2"},
+        "fit_intercept": {"name": "是否包含截距项","range": "[True,False]","help": "如果为False，则回归直线过原点。布尔型，取值范围{ True，False }，默认值为True"},
+        "interaction_only": {"name": "是否仅有交互项","range": "[True,False]","help": "默认值为False"},
+        "normalize": {"name": "是否进行标准化","range": "[True,False]","help": "默认值为False"}
+      },
+      "SVRTrain":
+      {"kernel": {"name": "核函数类型","range":"['linear', 'poly', 'rbf', 'sigmoid']","help": "算法中用来将非线性问题转化成线性问题的核函数类型。'linear'对应线性核函数，'poly'对应多项式核函数，'sigmoid'对应双曲正切核函数，'rbf'对应高斯核函数。默认值为'rbf'"},
+       "gamma": {"name": "核函数系数","range": "(0,2的20次方)U{'auto'}","help": "当核函数类型为\"poly\"，\"rbf\", \"sigmoid\"时可用，表示所选择核函数的内核系数，此参数越大，高斯分布高瘦，可能导致过拟合；反之，高斯分布平滑，可能导致欠拟合。建议取值范围为[0.1,10],默认值为'auto'"},
+        "C": {"name": "惩罚系数","range": "(0, 2的20次方)","help": "用来控制损失函数的惩罚系数。即对误分类的惩罚增大。该值过大会出现训练集测试时准确率高，但泛化能力弱，容易导致过拟合。该值过小，对误分类的惩罚减小，泛化能力较强，但也可能欠拟合。建议取值范围为[0.01，100]，默认值为1.0。"},
+        "max_iter": {"name": "最大迭代次数","range": "{-1}U[1,100000]","help": "对求解器内的迭代进行硬性限制,默认值为-1"},
+        "tol": {"name": "收敛容差","range": "(0,2^20)","help": "表示停止迭代的误差界限,建议取值范围：(0.0001,1)，默认值为0.001"}
+      },
+      "LinearRegressionTrain":
+      {"normalize": {"name": "是否归一化","range": "[True,False]","help": "默认值为False"},
+        "fit_intercept": {"name": "是否需要估计截距项","range": "[True,False]","help": "默认值为True"},
+        "tol": {"name": "收敛容差","range": "(0, 2的20次方)","help":"表示停止迭代的误差，float型,建议取值范围：(0.0001,1),默认值为0.0001"},
+        "max_iter": {"name": "最大迭代次数","range": " {-1}U[1,100000]","help":"对求解器内的迭代进行硬性限制,int型,默认值为-1"},
+        "alpha": {"name": "惩罚项系数","range": "[0, 2的20次方)","help":"float型,默认值为1"},
+        "l1_ratio": {"name": "惩罚项组合比例","range": "[0,1]","help": "float型，取值范围[0,1]，默认值为0.5"}
+      },
+      "GradientBoostingRTrain":
+      {"loss": {"name":"优化的损失函数","range": "['ls', 'lad', 'huber', 'quantile']","help": "均方误差'ls', 绝对损失'lad',, Huber损失'huber'和分位数损失'quantil'。一般来说，如果数据的噪音点不多，用默认的均方差'ls'比较好。如果是噪音点较多，则推荐用抗噪音的损失函数'huber'。而如果我们需要对训练集进行分段预测的时候，则采用'quantile'。默认值为'ls'" },
+        "learning_rate": {"name": "学习率","range": "(0, 2的20次方)","help": "每个弱学习器的权重缩减系数，一般来说，可以从一个小一点的开始调参,默认值为0.1"},
+        "n_estimators": {"name": "决策树个数","range": "[1,2^20)","help": "最大的弱学习器的个数。一般来说n_estimators太小，容易欠拟合，n_estimators太大，又容易过拟合，一般选择一个适中的数值。在实际调参的过程中，我们常将n_estimators和参数learning_rate一起考虑,默认值为100"},
+        "max_depth": {"name": "树的最大深度","range": "[1,2^20)","help": "所有叶子节点的最大深度。此参数取值过大时，会出现过拟合。整型，建议取值范围为[1，50],默认值为3"},
+        "min_samples_leaf": {"name": "叶节点的最小样本数","range": "(0,2^20)之间的整数","help": "这个值限制了叶子节点最少的样本数，如果某叶子节点数目小于样本数，则会和兄弟节点一起被剪枝,默认是1"},
+        "subsample": {"name": "子采样比例","range": "[0,1]","help": "这个参数控制对于每棵树，随机采样的比例。减小这个参数的值，算法会更加保守，避免过拟合。但是，如果这个值设置得过小，它可能会导致欠拟合。取值范围：float型，[0,1.0]，默认值1"},
+        "tol": {"name": "收敛容差","range": "(0, 2的20次方)","help": "设置终止迭代的误差界，浮点型，建议取值范围：(0.0001,1),默认值为0.0001"},
+        "max_features": {"name": "最大特征数","range":"(0,1.0]的小数U[1,2^20)的整数U['auto','sqrt','log2',None]","help": "如果为int，则在每次拆分时考虑 max_features个特征，如果是float，则每次拆分都考虑(max_features * n_features)个特征;如果为auto，则 max_features = n_features;如果是sqrt，则 max_features = sqrt(n_features);如果为log2，则 max_features = log2(n_features);如果为None,则max_features=n_features.默认值为None"}
+      },
+      "RandomForestRTrain":
+      {"n_estimators": {"name": "决策树个数","range": "[1,2^20)","help": "最大的弱学习器的个数。一般来说n_estimators太小，容易欠拟合，n_estimators太大，又容易过拟合，一般选择一个适中的数值。默认值为10"},
+        "criterion": {"name": "特征选择标准","range": "['mse','mae']","help": "回归树衡量分枝质量的指标。'mse'：使用均方误差mean squared error(MSE)，父节点和叶子节点之间的均方误差的差额将被用来作为特征选择的标准，这种方法通过使用叶子节点的均值来最小化L2损失。'mae'：使用绝对平均误差MAE(mean absolute error)，这种指标使用叶节点的中值来最小化L1损失。默认值为'mse'"},
+        "max_depth": {"name": "树的最大深度","range": "[1,2^20)","help": "所有叶子节点的最大深度。此参数取值过大时，会出现过拟合。int型,建议取值范围为[1，50]，默认值为3"},
+        "min_samples_leaf": {"name": "叶节点的最小样本数", "range": "[1,2^20)","help": "这个值限制了叶子节点最少的样本数，如果某叶子节点数目小于样本数，则会和兄弟节点一起被剪枝，默认值为1"},
+        "max_features": {"name": "特征选择方法","range": "(0,1.0]的小数U[1,2^20)的整数U['auto','sqrt','log2',None]","help": "如果为int，则在每次拆分时考虑 max_features个特征，如果是float，则每次拆分都考虑(max_features * n_features)个特征;如果为auto，则 max_features = n_features;如果是sqrt，则 max_features = sqrt(n_features);如果为log2，则 max_features = log2(n_features);如果为None,则max_features=n_features,默认值为'auto'"},
+        "random_state": {"name": "随机种子","range": "[0，2^20)U{None}","help": "默认值为None"}
+      },
+      "IsotonicRTrain":
+      {"increasing": {"name": "是否具有递增趋势","range": "[True,False]","help": "默认值为True"}
+      },
+      "XGBRegressorTrain":
+      {"max_depth": {"name": "最大深度","range": "[1,100]","help": "每一个学习器的最大深度，限制回归树的节点数目。int型，取值范围[1,100]，默认值为5"},
+        "learning_rate": {"name": "学习率","range": "(0, 1]","help":"学习率，控制每次迭代更新权重时的步长。float型，取值范围(0,1]，默认值为1"},
+        "n_estimators": {"name": "决策树个数","range": "[1, 1000]","help":"总共迭代的次数，即决策树的个数。int型，取值范围[1,1000]，默认为20"},
+        "colsample_bytree": {"name": "列变量的采样比例","range":"(0，1]","help": "列变量的采样比例，用来控制每棵树随机采样的列数的占比(每一列是一个特征)。取值范围：float型，(0,1.0]，默认值0.8"},
+        "subsample": {"name": "子采样比例","range": "(0，1]","help": "这个参数控制对于每棵树，随机采样的比例。减小这个参数的值，算法会更加保守，避免过拟合。但是，如果这个值设置得过小，它可能会导致欠拟合。取值范围：float型，(0,1.0]，默认值0.8"},
+        "reg_alpha": {"name": "L1正则化系数","range": "[0, 1000)","help": "L1正则化系数，float型，默认值为0"},
+        "reg_lambda": {"name": "L2正则化系数","range": "[0, 1000)","help": "L2正则化系数，float型,默认值为1"}
+      },
+      "CatboostRegressionTrain":
+      {"iterations": {"name": "迭代次数","range": "[1,+inf]","help":"解决机器学习问题能够构建的最大树的数目，默认值为500"},
+        "depth": {"name": "树的深度","range": "[1,+inf]","help": "树的最大深度，默认值为6"},
+        "learning_rate": {"name": "学习率","range": "(0,1]","help": "作为模型中重要的超参，其决定着目标函数能否收敛到局部最小值以及何时收敛到最小值，合适的学习率能够使目标函数在合适的时间内收敛到局部最小值，在catboost分类中学习率默认值为0.03"},
+        "loss_function": {"name": "损失函数","range": "['RMSE','MultiRMSE','MAE','Quantile','LogLinQuantile','MAPE','Poisson']","help": "默认值为RMSE"},
+        "early_stopping_rounds": {"name": "早停轮次","range": "[1,iterations]","help": "默认值为200，通过设置早停轮次，可以防止模型发生过拟合，节约训练时间"},
+        "use_best_model": {"name": "是否指定最优模型","range": "[True,False]","help": "默认值为True,通过指定最优模型，最后的模型训练结果是收缩在最佳的迭代次数上的，否则模型训练结果则是收缩在用户指定的迭代次数上"}
+      },
+      "LightGBMRegressorTrain":
+      {"boosting_type": {"name": "提升树类型","range":"['gbdt','dart','goss']" ,"help": "指定boosting算法提升树的类型。gbdt是传统的梯度提升决策树，dart是融合了dropouts的MART算法，goss是基于梯度的单边采样。默认为gbdt"},
+        "max_depth": {"name": "最大深度","range": "{-1 }U(1,2^31-1]","help": "基学习器的最大深度，<=0时表示没有限制。默认值为 -1"},
+        "n_estimators": {"name": "估计器的个数","range": "[1, 2^31-1]","help": "指定弱学习器的数量,默认值为100"},
+        "learning_rate": {"name": "学习率","range": "(0,1000)","help": "boosting算法的学习率，建议取值范围为(0,1000)，默认值为0.1"},
+        "num_leaves": {"name": "最大叶节点数","range": "(1,2^17]","help": "基学习的最大叶节点数,默认值为31"},
+        "is_unbalance": {"name": "是否进行样本均衡处理","range": "[True,False]","help": "是否进行样本均衡处理。默认值为False"}
+      },
+
+      "KMeansTrain":
+      {"n_clusters": {"name": "聚类簇数","range": "[2, n_samples - 1 ]","help": "聚类的簇数， n_samples为数据行数"},
+        "init": {"name": "初始化方法","range": "['k-means++','random']","help": "初始化簇中心的方式。'k-means++',：以一种聪明的方式为k-means聚类选择初始聚类中心，以加快收敛速度。'random'：从初始的数据中随机选择k个聚类中心。默认值为'k-means++'"},
+        "max_iter": {"name": "最大迭代次数","range": "[1,100000]","help": "对求解器内的迭代进行硬性限制。int型，取值范围[1,100000]，默认值为300"},
+        "tol": {"name": "收敛容差","range": "(0, 2的20次方)","help": "设置终止迭代的误差界，浮点型，建议取值范围：(0.0001,1),默认值为0.0001"},
+        "precompute_distances": {"name": "预计算距离","range": "['auto',True, False]","help": "是否需要提前计算距离，auto,True,False三个参数值可选。默认值是auto，如果选择auto，当样本数*类别数>12million的时候，就不会提前进行计算，如果小于则会与提前计算。提前计算距离会让聚类速度很快，但是也会消耗很多内存"},
+        "algorithm": {"name": "所用算法","range": "['auto','full','elkan']","help": "优化算法的选择，有auto、full和elkan三种选择。full就是一般意义上的K-Means算法，elkan是使用的elkan K-Means算法。默认的auto则会根据数据值是否是稀疏的(稀疏一般指是有大量缺失值)，来决定如何选择full和elkan。如果数据是稠密的，就选择elkan K-means，否则就使用普通的Kmeans算法"}
+        },
+      "CmeansTrain":
+      {"maxiter": {"name": "最大迭代次数","range": "[1,100000]","help": "对求解器内的迭代进行硬性限制。int型，取值范围[1,100000]，默认值为300"},
+        "error": {"name": "收敛容差","range": "(0,2^20)","help": "设置终止迭代的误差界，浮点型，建议取值范围：(0.0001,1),默认值为0.0001"},
+        "c": {"name": "聚类个数","range": "[2,总样本数-1]","help": "最后聚类的类别数量。int型，取值范围[2,总样本数-1]，默认值为2"}
+      },
+      "Hierarchical":
+      {"n_clusters": {"name": "聚类个数","range": "[2,总样本数-1]","help": "聚类后的类别数量，int型，取值范围：[2,总样本数-1]，默认值为2"},
+        "affinity": {"name": "计算度量","range":"['euclidean', 'l1', 'l2','manhattan', 'cosine','precomputed']","help": "表示在类中计算各个对象间距离的度量方式，需要注意的是，若链接标准选择'ward',则计算度量自动匹配'euclidean'，若选择precomputed，则提前计算距离"},
+        "linkage": {"name": "链接标准","range": "['ward','complete','average','single']","help": "链接标准确定使用何种标准判断各个观察组之间的距离，算法将合并最小化此标准的成对集群。若选中ward则最小化了要合并的群集的方差。若选中averge则使用两组观测值的平均距离。若选择complete则使用两组的所有观测值之间的最大距离。若选择single则使用两组的所有观测值之间的最小距离"},
+        "compute_full_tree": {"name": "是否停止树构建","range": "['auto',True,False]","help": "是否需要尽早停止树的构建，范围有True，False，auto。在n_clusters处尽早停止构建树。如果簇的数量与样本数量相比不小，则这对于减少计算时间是有用的。仅在指定连接矩阵时，此选项才有用。还要注意，当改变簇的数量并使用高速缓存时，计算完整树可能是有利的"}
+      },
+      "DBSCAN":
+      {"eps": {"name": "半径","range": "(0, 2^20)","help": "一个样本视为另一个样本的邻域的最大距离，float型,默认值为0.5"},
+        "min_samples": {"name": "最小样本数","range": "[1,总样本数]","help": " 一个点被视为核心点附近的样本数量，int型，取值范围：[0,总样本数]，默认值为5"},
+        "algorithm": {"name": "近邻搜索算法","range": "['auto', 'ball_tree', 'kd_tree', 'brute']","help": "搜索最近邻居的算法。提供均衡选择'auto',球树'ball_tree', KD树'kd_tree'和蛮力搜索'brute'。默认选择'auto'。如果数据量很大或特征很多，建议选择KD树；若KD树较慢或样本分布不均，建议选择球树；若输入样本是稀疏的，建议选择蛮力搜索"},
+        "p": {"name": "闵科夫斯基距离的幂次数","range": "(0,2^20)","help": "闵科夫斯基距离的幂次数,int型,默认为2,p=1为曼哈顿距离,p=2为欧式距离"},
+        "leaf_size": {"name": "叶节点数目","range": "[1,总样本数]","help": "表示停止建子树的叶子节点数量的阈值，使用KD树或者球树时，该参数有效。值越小，则生成的KD树或球树就越大，层数越深，建树时间越长，反之，则生成的KD树或者球树会小，层数较浅，建树时间较短。默认值为30"}
+      },
+      "MeanShiftTrain":
+      {"quantile": {"name": "分位数","range": "[0, 1]","help": "计算带宽所用的分位数,float型，默认值为0.3"},
+        "n_samples": {"name": "计算带宽所用的样本数","range": "[1,总样本数]","help":"计算带宽所用的样本数,int型，如果不给定，则应用所有样本计算带宽"},
+        "bandwidth": {"name": "带宽","range": "{'auto'}U(0,2^20)","help": "RBF核函数所应用的带宽，默认值为'auto'"}
+      },
+
+      "LSTMTimeSeries":
+      {"sequence_length": {"name": "序列步长","range": "[1,样本数据总行数]","help": "用户指定序列的步长，默认值为12，该值最大不可超过数据长度"},
+        "loss": {"name": "损失函数","range": "['mse','mae','msle','binary_crossentropy','cosine_proximity']","help": "设置损失函数,包含mse,mae,msle,binary_crossentropy,cosine_proximity, 默认值为mse"},
+        "optimizer": {"name": "优化函数","range": "['SGD','Rmsprop', 'Adagrad', 'adam']","help": "设置优化函数，包含SGD, Rmsprop, Adagrad, adam等,默认SGD"},
+        "learning_rate": {"name": "学习率","range": "(0, 2^20)","help": "设置学习速率，浮点型，随优化函数改变而改变，当优化函数为SGD或Adagrad时,该参数默认为0.01。当优化函数为RMSprop或Adam时,该参数默认为0.001"},
+        "epochs": {"name": "迭代轮数","range": "[1, 2^20)","help": "设置迭代轮数，整型，默认值为1"},
+        "b_size": {"name": "最小批个数","range": "[1, 2^20)","help": "设置最小批个数, 整型,默认值为32"},
+        "scaler_method": {"name": "标准化方法","range": "['std','minmax']","help": "数据标准化方法，包含std, minmax, std指StandardScaler,minmax指MinMaxScaler,默认值为std"},
+        "layers": {"name": "隐层设置","range": "[1,50]","help": "是一个包含隐层神经元数量neurons和隐层激活函数activation的列表，最少为1层，最多为50层，包含3层的隐层设置举例：[{'neurons':4,'activation':'tanh'},{'neurons':4,'activation':'tanh'},{'neurons':4,'activation':'tanh'}]"},
+        "neurons": {"name": "隐层神经元数量","range": "[2, 2^20)","help": "设置隐层神经元数量，整型，默认值可以设置为4"},
+        "activation": {"name":"隐层激活函数","range": "['relu','sigmoid','tanh','softmax','linear']","help": "设置隐层激活函数，包含relu、sigmoid、tanh、softmax,linear, 默认值为tanh"}
+      },
+      "ExponentialSmoothings":
+      {"exponent": {"name": "模型选择","range": ["SimpleExpSmoothing","Holt","ExponentialSmoothing"],"help": "模型选择，是简单指数平滑、holt指数平滑还是holt-winter指数平滑"},
+        "smoothing_level": {"name":"简单指数平滑的alpha值","range": "(0,2^20)","help": "float型，默认值为None"},
+        "smoothing_slope": {"name": "holt指数平滑的beta值","range":"(0,2^20)","help": "float型，默认值为None"},
+        "smoothing_seasonal": {"name": "holt-winters指数平滑的gamma值","range":"(0,2^20)","help": "float型，默认值为None"},
+        "seasonal_periods": {"name": "序列的周期","range": "(1,序列的长度)","help": "序列的周期，int型"}
+      },
+      "ARIMAs":
+      {"p": {"name": "自回归阶数","range":"[0,2^20)","help": "自回归阶数，int型，默认值为1"},
+        "d":{"name": "差分阶数","range": "[0,2]","help": "差分阶数，int型，默认值为0"},
+        "q": {"name": "移动平均阶数","range": "[0,2^20)","help": "移动平均阶数，int型，默认值为1"}
+      },
+      "AutoARIMAs":
+      {"max_p": {"name": "最大自回归阶数","range": "[1,2^20)","help": "最大自回归阶数，int型，默认值为5"},
+      "max_d": {"name": "最大差分阶数","range": "[1,2^20)","help": "最大差分阶数，int型，默认值为2"},
+      "max_q": {"name": "最大移动平均阶数","range": "[1,2^20)","help": "最大移动平均阶数,int型，默认值为5"},
+      "seasonal": {"name": "序列是否有周期性","range":"[True,False]","help": "序列是否有周期性，bool型，默认值为True"},
+      "m": {"name": "序列的周期","range": "[1,序列长度)","help": "序列的周期，int型，默认值为12,请注意，如果m== 1（即非季节性），则'seasonal'将为设置为False"}
+      },
+      "MulVarARIMAs":
+      {"p": {"name": "自回归阶数","range":"[0,2^20)","help": "自回归阶数，int型，默认值为1"},
+        "d":{"name": "差分阶数","range": "[0,2]","help": "差分阶数，int型，默认值为0"},
+        "q": {"name": "移动平均阶数","range": "[0,2^20)","help": "移动平均阶数，int型，默认值为1"}
+      },
+      "MulVarAutoARIMAs":
+      {"max_p": {"name": "最大自回归阶数","range": "[1,2^20)","help": "最大自回归阶数，int型，默认值为5"},
+        "max_d": {"name": "最大差分阶数","range": "[1,2^20)","help": "最大差分阶数，int型，默认值为2"},
+        "max_q": {"name": "最大移动平均阶数","range": "[1,2^20)","help": "最大移动平均阶数,int型，默认值为5"},
+        "seasonal": {"name": "序列是否有周期性","range":"[True,False]","help": "序列是否有周期性，bool型，默认值为True"},
+        "m": {"name": "序列的周期","range": "[1,序列长度)","help": "序列的周期，int型，默认值为12,请注意，如果m== 1（即非季节性），则'seasonal'将为设置为False"}
+      }
+    }
+}

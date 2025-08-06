@@ -1,0 +1,10 @@
+删除
+apps\IDI\inspur-data-integrator\lib下
+pmml-agent-1.4.13.jar;
+pmml-evaluator-1.4.11.jar;
+pmml-evaluator-extension-1.4.11.jar;
+pmml-model-1.4.13.jar;
+XGBRegression.jar
+XGradientBoostingC.jar
+删除
+apps\MLP\MLplatform下api文件夹

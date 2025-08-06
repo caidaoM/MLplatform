@@ -1,0 +1,1 @@
+{"modelDBInfo": {"passWord": "Encrypted SxW5Z96/x+1QoSqnYE1h1P21L9L9eIy1/0xq44OoAEA=", "port": "3306", "host": "10.110.87.249", "dbType": "MYSQL", "dataBaseName": "alg", "userName": "root"}, "dataDBInfo": {"passWord": "Encrypted nj7jcnARs+OyOq/s0rm47g==", "port": "1521", "host": "10.110.87.249", "dbType": "ORACLE", "dataBaseName": "orcl", "userName": "ui"}}
